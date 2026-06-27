@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mawaqit • Jadwal Waktu Sholat &amp; Imsakiyah (Metode Kemenag)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;800&family=Mulish:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F1E4;
+  --paper:#FBF7EC;
+  --deep:#0B3B2E;
+  --deep2:#0E4A38;
+  --teal:#114F49;
+  --gold:#C8992A;
+  --gold-light:#E7C45F;
+  --gold-pale:#F1DFA6;
+  --ink:#202B22;
+  --ink-soft:#4B5A4E;
+  --maroon:#7A2A2A;
+  --line:#D8C79A;
+  --shadow: 0 10px 30px -12px rgba(11,59,46,.35);
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(200,153,42,0.07) 0, rgba(200,153,42,0.07) 1px, transparent 1px),
+    repeating-linear-gradient(45deg, rgba(11,59,46,0.035) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(-45deg, rgba(11,59,46,0.035) 0 1px, transparent 1px 26px);
+  background-size: 26px 26px, 52px 52px, 52px 52px;
+  color:var(--ink);
+  font-family:'Mulish',sans-serif;
+  line-height:1.55;
+}
+a{color:var(--teal);}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px;}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;
+  background:
+    radial-gradient(120% 140% at 50% -20%, rgba(231,196,95,.25), transparent 60%),
+    linear-gradient(180deg, var(--deep) 0%, var(--deep2) 55%, var(--teal) 100%);
+  color:#F6EFD8;
+  padding:64px 20px 90px;
+  overflow:hidden;
+  border-bottom:6px solid var(--gold);
+}
+.hero::before{
+  content:"";
+  position:absolute; inset:0;
+  background-image: var(--star-pattern);
+  background-size: 90px 90px;
+  opacity:.12;
+  pointer-events:none;
+}
+.hero-inner{max-width:1180px;margin:0 auto;position:relative;z-index:2;text-align:center;}
+.eyebrow{
+  font-family:'Cairo',sans-serif;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  font-size:12.5px;
+  color:var(--gold-light);
+  font-weight:700;
+}
+.hero h1{
+  font-family:'Amiri',serif;
+  font-size:clamp(34px,5.2vw,58px);
+  margin:14px 0 6px;
+  font-weight:700;
+  text-shadow:0 4px 22px rgba(0,0,0,.25);
+}
+.hero .sub-ar{
+  font-family:'Amiri',serif;
+  font-size:22px;
+  color:var(--gold-light);
+  direction:rtl;
+  margin-bottom:10px;
+}
+.hero p.lead{
+  max-width:680px;margin:0 auto;
+  color:#E3DDC4;
+  font-size:16px;
+}
+.arch{
+  width:120px;height:160px;margin:26px auto 0;
+  border:2px solid var(--gold);
+  border-bottom:none;
+  border-top-left-radius:60px;
+  border-top-right-radius:60px;
+  position:relative;
+  display:flex;align-items:flex-end;justify-content:center;
+  background:linear-gradient(180deg, rgba(231,196,95,.15), transparent 70%);
+}
+.arch::after{
+  content:"☽";
+  font-size:34px;color:var(--gold-light);margin-bottom:14px;
+}
+
+/* ---------- SECTION SHELLS ---------- */
+.section{margin-top:46px;}
+.section-head{
+  display:flex;align-items:center;gap:14px;margin-bottom:18px;
+}
+.section-head .num{
+  font-family:'JetBrains Mono',monospace;
+  color:var(--gold);
+  border:1.5px solid var(--gold);
+  border-radius:50%;
+  width:34px;height:34px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;flex:none;
+}
+.section-head h2{
+  font-family:'Amiri',serif;
+  font-size:26px;
+  color:var(--deep);
+  margin:0;
+}
+.section-head .divider{flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent);}
+
+.card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:26px;
+}
+
+/* ---------- EDUCATION ACCORDION ---------- */
+.edu-grid{display:grid;gap:14px;}
+details.edu{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+}
+details.edu>summary{
+  cursor:pointer;
+  list-style:none;
+  padding:16px 20px;
+  display:flex;align-items:center;gap:12px;
+  font-family:'Cairo',sans-serif;
+  font-weight:700;
+  color:var(--deep);
+  font-size:15.5px;
+  background:linear-gradient(90deg, var(--gold-pale), transparent 70%);
+}
+details.edu>summary::-webkit-details-marker{display:none;}
+details.edu>summary::before{
+  content:"✦";color:var(--gold);font-size:13px;flex:none;
+}
+details.edu>summary .arrow{margin-left:auto;color:var(--ink-soft);transition:transform .2s;font-size:13px;}
+details.edu[open]>summary .arrow{transform:rotate(90deg);}
+.edu-body{padding:6px 24px 22px;font-size:15px;color:var(--ink);}
+.edu-body h4{
+  font-family:'Cairo',sans-serif;
+  color:var(--maroon);
+  font-size:14.5px;
+  margin:18px 0 6px;
+  text-transform:uppercase;
+  letter-spacing:.03em;
+}
+.edu-body p{margin:6px 0 10px;}
+.edu-body ul{margin:6px 0 12px;padding-left:20px;}
+.edu-body li{margin-bottom:6px;}
+.ar-quote{
+  font-family:'Amiri',serif;
+  direction:rtl;
+  font-size:19px;
+  color:var(--deep);
+  background:var(--gold-pale);
+  border-right:4px solid var(--gold);
+  padding:10px 16px;
+  border-radius:6px;
+  margin:10px 0;
+}
+.note-box{
+  background:#EFE6CE;
+  border-left:4px solid var(--gold);
+  padding:10px 14px;
+  border-radius:6px;
+  font-size:14px;
+  color:var(--ink-soft);
+  margin-top:10px;
+}
+
+/* ---------- FORM ---------- */
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:18px 20px;
+}
+.field label{
+  display:block;font-size:12.5px;font-weight:700;
+  color:var(--deep);text-transform:uppercase;letter-spacing:.04em;
+  margin-bottom:6px;
+}
+.field input, .field select{
+  width:100%;padding:11px 12px;
+  border:1.5px solid var(--line);border-radius:9px;
+  background:#fff;
+  font-family:'JetBrains Mono',monospace;
+  font-size:14.5px;color:var(--ink);
+}
+.field select{font-family:'Mulish',sans-serif;}
+.field input:focus, .field select:focus{outline:2px solid var(--gold);border-color:var(--gold);}
+.field .hint{font-size:12px;color:var(--ink-soft);margin-top:4px;font-family:'Mulish',sans-serif;}
+.mode-toggle{
+  display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap;
+}
+.mode-btn{
+  flex:1;min-width:200px;
+  padding:14px 16px;border-radius:11px;border:1.5px solid var(--line);
+  background:#fff;cursor:pointer;text-align:left;
+  font-family:'Cairo',sans-serif;font-weight:700;color:var(--ink-soft);
+  transition:.15s;
+}
+.mode-btn small{display:block;font-weight:500;font-size:12px;margin-top:3px;font-family:'Mulish',sans-serif;}
+.mode-btn.active{
+  border-color:var(--gold);background:linear-gradient(135deg,var(--deep),var(--teal));color:#F6EFD8;
+  box-shadow:var(--shadow);
+}
+.mode-btn.active small{color:var(--gold-light);}
+.btn-primary{
+  margin-top:22px;
+  width:100%;padding:15px;border:none;border-radius:11px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:var(--deep);font-family:'Cairo',sans-serif;font-weight:800;font-size:15.5px;
+  cursor:pointer;letter-spacing:.02em;
+  box-shadow:0 10px 24px -8px rgba(200,153,42,.55);
+}
+.btn-primary:hover{filter:brightness(1.04);}
+.hidden{display:none !important;}
+
+/* ---------- RESULT META ---------- */
+.meta-strip{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:14px;margin:22px 0;
+}
+.meta-chip{
+  background:var(--paper);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;
+}
+.meta-chip .k{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);font-weight:700;}
+.meta-chip .v{font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--deep);font-weight:700;margin-top:2px;}
+
+/* ---------- TABLE ---------- */
+.table-frame{
+  position:relative;
+  border:2px solid var(--gold);
+  border-radius:16px;
+  padding:4px;
+  background:var(--paper);
+  box-shadow:var(--shadow);
+}
+.table-frame::before, .table-frame::after,
+.table-frame .corner-tl, .table-frame .corner-tr, .table-frame .corner-bl, .table-frame .corner-br{
+  content:"✦";position:absolute;color:var(--gold);font-size:14px;
+}
+.corner-tl{top:-9px;left:-9px;} .corner-tr{top:-9px;right:-9px;}
+.corner-bl{bottom:-9px;left:-9px;} .corner-br{bottom:-9px;right:-9px;}
+.table-scroll{overflow-x:auto;border-radius:12px;}
+table.sholat{
+  width:100%;border-collapse:collapse;min-width:920px;
+  font-family:'JetBrains Mono',monospace;font-size:13.2px;
+}
+table.sholat thead th{
+  background:linear-gradient(180deg,var(--deep),var(--teal));
+  color:#F6EFD8;font-family:'Cairo',sans-serif;font-weight:700;
+  padding:11px 8px;text-align:center;font-size:12px;letter-spacing:.02em;
+  position:sticky;top:0;
+}
+table.sholat tbody td{
+  padding:8px 8px;text-align:center;border-bottom:1px solid var(--line);
+  white-space:nowrap;
+}
+table.sholat tbody td.daycell{font-family:'Mulish',sans-serif;font-weight:700;text-align:left;color:var(--deep);}
+table.sholat tbody td.hijricell{font-family:'Mulish',sans-serif;font-size:11.5px;color:var(--ink-soft);text-align:left;}
+table.sholat tbody tr:nth-child(even){background:#F1E9D2;}
+table.sholat tbody tr.friday{background:#EADFB8 !important;}
+table.sholat tbody tr.ramadan-row td.daycell{color:var(--maroon);}
+table.sholat tbody tr:hover{background:var(--gold-pale) !important;}
+
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:12.5px;color:var(--ink-soft);}
+.legend span{display:inline-flex;align-items:center;gap:6px;}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+
+.foot-note{
+  margin-top:22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:12px;padding:18px 20px;font-size:13.5px;color:var(--ink-soft);
+}
+.foot-note h4{margin:0 0 8px;color:var(--deep);font-family:'Cairo',sans-serif;}
+.foot-note ul{margin:6px 0;padding-left:18px;}
+
+footer{
+  text-align:center;margin-top:70px;padding:26px 20px;
+  color:var(--ink-soft);font-size:13px;border-top:1px solid var(--line);
+}
+footer .ar{font-family:'Amiri',serif;font-size:18px;color:var(--deep);margin-bottom:6px;direction:rtl;}
+
+@media print{
+  .hero, .edu-grid, .card.form-card, footer{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Kalkulator Hisab &middot; Metode Kementerian Agama RI</div>
+    <h1>Mawāqīt — Waktu Sholat &amp; Imsakiyah</h1>
+    <div class="sub-ar">مواقيت الصلاة وجدول الإمساكية</div>
+    <p class="lead">Hitung waktu sholat lima waktu, imsak, terbit, dan dhuha berdasarkan posisi matahari (hisab) sesuai kriteria sudut yang digunakan Kementerian Agama RI — lengkap dengan jadwal imsakiyah Ramadan tahunan, konversi kalender Hijriyah–Masehi, dan bekal ilmu seputar waktu sholat.</p>
+    <div class="arch"></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ EDUCATION SECTION ============ -->
+  <div class="section" id="edukasi">
+    <div class="section-head"><div class="num">۱</div><h2>Bekal Ilmu: Mengenal Waktu Sholat</h2><div class="divider"></div></div>
+
+    <div class="edu-grid">
+
+      <details class="edu">
+        <summary>Dalil Al-Qur'an tentang Waktu Sholat <span class="arrow">›</span></summary>
+        <div class="edu-body">
+          <p>Al-Qur'an menegaskan bahwa sholat adalah ibadah yang waktunya telah ditetapkan, bukan sesuatu yang dilakukan sembarang waktu.</p>
+          <h4>QS. An-Nisa' (4): 103</h4>
+          <p>Ayat ini menjelaskan bahwa sholat telah diwajibkan atas orang-orang yang beriman dengan waktu-waktu yang sudah ditentukan (mawqūtan), menunjukkan bahwa penjadwalan sholat memang berdasar pada ketetapan waktu tertentu, bukan kehendak bebas pelakunya.</p>
+          <h4>QS. Al-Isra' (17): 78</h4>
+          <p>Ayat ini menyebut rentang dari condongnya matahari (tergelincir ke barat) hingga gelapnya malam sebagai cakupan waktu beberapa sholat, serta secara khusus menyinggung "qur'anal fajr" yang oleh para ulama tafsir dipahami sebagai sholat Subuh — menjadi salah satu rujukan utama batas waktu Dzuhur, Ashar, Maghrib, Isya, dan Subuh.</p>
+          <h4>QS. Hud (11): 114</h4>
+          <p>Ayat ini menyebut pelaksanaan sholat pada dua ujung siang (pagi dan menjelang petang) serta sebagian dari malam, yang dijadikan dasar pembagian waktu sholat dalam sehari.</p>
+          <h4>QS. Al-Baqarah (2): 238</h4>
+          <p>Memerintahkan untuk senantiasa menjaga seluruh sholat, dengan penekanan khusus pada satu sholat yang disebut "pertengahan" (al-wustha) — sebagian besar ulama menafsirkannya sebagai sholat Ashar, yang menunjukkan betapa pentingnya kedisiplinan pada waktu yang sering terlewat.</p>
+          <h4>QS. Taha (20): 130</h4>
+          <p>Menyebut tasbih (yang oleh sebagian ulama dikaitkan dengan sholat) pada waktu sebelum terbit matahari dan sebelum terbenamnya, serta pada sebagian waktu malam dan ujung-ujung siang — memperkuat pembagian lima waktu sholat dalam sehari.</p>
+          <div class="note-box">Catatan: penentuan batas jam yang presisi (derajat posisi matahari) bukan berasal langsung dari teks ayat, melainkan hasil ijtihad fikih-astronomis (hisab) yang menafsirkan fenomena alam yang disebut dalam ayat (tergelincir, gelap, fajr, syafaq) ke dalam ukuran sudut matahari.</div>
+        </div>
+      </details>
+
+      <details class="edu">
+        <summary>Hadis tentang Waktu Sholat <span class="arrow">›</span></summary>
+        <div class="edu-body">
+          <h4>Hadis Jibril mengajarkan waktu sholat</h4>
+          <p>Diriwayatkan dalam beberapa hadis (di antaranya dalam riwayat yang dikenal melalui jalur Jabir bin Abdillah dan Abdullah bin Abbas) bahwa Malaikat Jibril datang kepada Nabi ﷺ pada dua hari berturut-turut dan menunjukkan langsung praktik mengerjakan kelima sholat pada awal dan akhir waktunya masing-masing, sebagai bentuk pengajaran batas-batas waktu sholat secara praktik, bukan hanya lisan.</p>
+          <h4>Hadis batas waktu setiap sholat (riwayat Muslim, dari Abdullah bin Amr)</h4>
+          <p>Hadis ini secara rinci menyebutkan rentang masing-masing waktu sholat: Dzuhur dimulai sejak matahari tergelincir hingga menjelang masuk Ashar; Ashar berakhir sebelum matahari menguning/mendekati terbenam; Maghrib berlangsung selama mega merah (syafaq) belum hilang; Isya hingga pertengahan malam; dan Subuh sejak terbit fajar hingga sebelum matahari terbit.</p>
+          <h4>Hadis tentang keutamaan awal waktu</h4>
+          <p>Terdapat sejumlah riwayat yang menunjukkan keutamaan menyegerakan sholat di awal waktu, sekaligus riwayat lain yang membolehkan mengakhirkan sedikit pada kondisi tertentu (seperti mengakhirkan Isya bila tidak memberatkan jamaah) — keduanya menjadi rujukan fleksibilitas dalam praktik waktu sholat selama tidak melewati batas akhirnya.</p>
+          <div class="note-box">Hadis-hadis ini menjadi fondasi seluruh kajian fikih waktu sholat; ilmu hisab modern pada dasarnya adalah upaya menerjemahkan fenomena alam yang disebutkan hadis (fajar, tergelincir, syafaq, tengah malam) ke dalam parameter astronomis yang dapat dihitung di mana saja di bumi.</div>
+        </div>
+      </details>
+
+      <details class="edu">
+        <summary>Fikih Waktu Sholat &amp; Perbedaan Mazhab <span class="arrow">›</span></summary>
+        <div class="edu-body">
+          <h4>Subuh (Fajr Shadiq)</h4>
+          <p>Dimulai saat cahaya putih memanjang horizontal di ufuk timur (fajar shadiq, bukan fajar kazib yang vertikal), berakhir saat matahari mulai terbit. Dalam hisab modern, fajar shadiq diwakili dengan kedalaman matahari di bawah ufuk; Kemenag RI menggunakan kriteria -20°, sementara beberapa lembaga lain memakai -18° atau -19°, sehingga jadwal Subuh dapat berbeda beberapa menit antar metode.</p>
+          <h4>Dzuhur</h4>
+          <p>Dimulai saat matahari tepat tergelincir dari titik kulminasi (zawal). Hampir seluruh mazhab sepakat pada titik mula ini; perbedaan kecil hanya pada penambahan ihtiyat sebagai jeda aman.</p>
+          <h4>Ashar — titik perbedaan paling menonjol</h4>
+          <p>Awal Ashar ditentukan saat panjang bayangan benda sama dengan tinggi bendanya (ditambah bayangan saat zawal). Mazhab Syafi'i, Maliki, dan Hambali memakai faktor bayangan = 1 (jadwal Kemenag RI mengikuti pendapat ini), sedangkan mazhab Hanafi memakai faktor = 2, sehingga awal Ashar versi Hanafi jatuh lebih lambat beberapa puluh menit.</p>
+          <h4>Maghrib</h4>
+          <p>Disepakati dimulai sejak matahari terbenam sempurna (piringan atas matahari menghilang dari ufuk), berakhir saat hilangnya cahaya merah (syafaq) di ufuk barat — batas masuknya waktu Isya.</p>
+          <h4>Isya</h4>
+          <p>Dimulai saat syafaq (mega merah/putih) di ufuk barat benar-benar hilang. Berakhirnya waktu Isya diperselisihkan: sebagian ulama membatasi hingga sepertiga malam, sebagian hingga separuh malam, dan sebagian lain hingga terbit fajar (pendapat yang banyak diikuti untuk kondisi darurat).</p>
+          <h4>Imsak</h4>
+          <p>Imsak bukan waktu sholat, melainkan tanda kehati-hatian (ihtiyat) untuk berhenti makan/minum sebelum Subuh saat berpuasa, berdasarkan kebiasaan generasi awal yang menyisakan waktu seukuran membaca 50 ayat sebelum fajar. Kemenag RI mengonversinya menjadi sekitar 10 menit sebelum Subuh.</p>
+          <h4>Dhuha</h4>
+          <p>Bukan sholat wajib; waktunya dimulai ketika matahari naik kira-kira setinggi tombak (~4,5° di atas ufuk) hingga menjelang Dzuhur, berdasarkan kebiasaan praktik para sahabat.</p>
+        </div>
+      </details>
+
+      <details class="edu">
+        <summary>Pendapat Ulama Kontemporer &amp; Lembaga Hisab <span class="arrow">›</span></summary>
+        <div class="edu-body">
+          <p>Hampir seluruh ormas dan lembaga keagamaan di Indonesia — termasuk yang berbeda pendapat dalam metode penentuan awal bulan Hijriyah (hisab vs rukyat) — sepakat menggunakan hisab astronomis untuk waktu sholat harian, karena posisi matahari adalah fenomena yang dapat diukur secara objektif dan tidak memerlukan pengamatan visual langsung seperti hilal.</p>
+          <ul>
+            <li><strong>Kementerian Agama RI (Ditjen Bimas Islam &amp; Tim Hisab Rukyat):</strong> menetapkan kriteria sudut standar nasional (Subuh -20°, Isya -18°, faktor bayangan Ashar = 1) yang menjadi acuan resmi jadwal sholat dan imsakiyah di seluruh Indonesia, ditambah nilai ihtiyat sebagai jeda pengaman.</li>
+            <li><strong>Majelis Tarjih Muhammadiyah:</strong> turut mengembangkan hisab waktu sholat dengan kriteria yang relatif sejalan, menekankan akurasi astronomis tinggi.</li>
+            <li><strong>Lajnah Falakiyah Nahdlatul Ulama:</strong> mengembangkan rujukan hisab yang juga digunakan luas di pesantren dan majelis taklim, dengan pendekatan ihtiyat serupa.</li>
+            <li><strong>Lembaga internasional (mis. Majelis Ugama Islam Singapura, JAKIM Malaysia):</strong> umumnya memakai kriteria sudut yang sedikit berbeda (misalnya Subuh -19° hingga -20°), menjelaskan mengapa jadwal antarnegara serumpun bisa berselisih beberapa menit walau lintang berdekatan.</li>
+          </ul>
+          <p>Perdebatan kontemporer yang masih berlangsung umumnya berkisar pada: (1) apakah kriteria fajar -20° terlalu dini dibanding pengamatan visual modern di sejumlah lokasi (sejumlah studi astronomi mengusulkan revisi ke -18° hingga -15°), dan (2) besaran ihtiyat yang ideal agar tidak berlebihan namun tetap aman.</p>
+        </div>
+      </details>
+
+      <details class="edu">
+        <summary>Kasus Khusus: Sholat di Luar Angkasa <span class="arrow">›</span></summary>
+        <div class="edu-body">
+          <p>Kasus ini mengemuka sejak astronot Muslim pertama yang melaksanakan misi panjang di stasiun luar angkasa (ISS) menjalankan ibadah sholat di orbit. Di ISS, satu "hari" matahari terbit-terbenam hanya berlangsung sekitar 90 menit karena kecepatan orbit yang sangat tinggi, sehingga penentuan waktu sholat berbasis posisi matahari menjadi tidak praktis.</p>
+          <p>Panduan yang dikeluarkan oleh lembaga fatwa (termasuk panduan yang disusun untuk misi tersebut) memberikan solusi berupa:</p>
+          <ul>
+            <li>Menetapkan waktu sholat berdasarkan zona waktu tempat peluncuran/markas kendali misi (mengikuti waktu 24 jam standar di bumi), bukan mengikuti siklus terbit-terbenam yang dialami di orbit.</li>
+            <li>Membolehkan menggabungkan (menjama') sholat-sholat tertentu mengingat kesulitan praktis memisahkan lima waktu dalam siklus 90 menit.</li>
+            <li>Arah kiblat ditentukan dengan pendekatan terbaik yang memungkinkan (misalnya menghadap ke arah Bumi/Ka'bah secara proyeksi, atau menghadap arah peluncuran bila tidak memungkinkan secara presisi), dengan kelonggaran mengingat kondisi darurat (rukhsah).</li>
+            <li>Posisi sholat (berdiri, duduk, gerakan rukuk-sujud) disesuaikan dengan kondisi tanpa gravitasi sesuai kemampuan, sejalan dengan prinsip fikih bahwa kewajiban gugur sebagian sesuai kemampuan (mā lā yudraku kulluhu lā yusqaṭu kulluhu).</li>
+          </ul>
+          <div class="note-box">Prinsip dasarnya: ketika parameter alami (matahari, siang-malam) tidak lagi relevan, fikih beralih ke prinsip "waktu terdekat yang masih bermakna" — dalam hal ini waktu standar di bumi/lokasi acuan.</div>
+        </div>
+      </details>
+
+      <details class="edu">
+        <summary>Kasus Khusus: Sholat di Wilayah Kutub <span class="arrow">›</span></summary>
+        <div class="edu-body">
+          <p>Di lintang tinggi mendekati kutub (umumnya di atas ±48°–66°), pada musim tertentu matahari tidak pernah turun cukup dalam untuk mencapai sudut -18° (Isya) atau -20° (Subuh), bahkan pada kondisi ekstrem matahari tidak terbenam sama sekali (midnight sun) atau tidak terbit sama sekali (polar night). Akibatnya rumus hisab standar gagal menghasilkan waktu (secara matematis nilainya tidak terdefinisi).</p>
+          <p>Beberapa solusi yang diusulkan ulama dan lembaga hisab kontemporer:</p>
+          <ul>
+            <li><strong>Aqrab al-Bilad (kota terdekat):</strong> menggunakan jadwal lintang terdekat yang masih normal (umumnya dibatasi hingga ±45°) sebagai acuan proporsional.</li>
+            <li><strong>Aqrab al-Ayyam (hari terdekat):</strong> menggunakan jadwal hari terakhir/terdekat sebelum fenomena ekstrem terjadi di lokasi yang sama.</li>
+            <li><strong>Mengikuti waktu Mekkah atau zona waktu tengah:</strong> sebagian pendapat membolehkan mengikuti pembagian waktu 24 jam secara proporsional (membagi rata siklus siang-malam menjadi lima waktu) sebagai pendekatan praktis.</li>
+            <li><strong>Kalkulator ini</strong> menggunakan pendekatan pertama (pembatasan lintang efektif) sebagai fallback otomatis bila terjadi kondisi ekstrem, dan akan memberi tanda peringatan pada baris tabel yang terdampak.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="edu">
+        <summary>Kasus Khusus: Sholat dalam Perjalanan (Musafir) <span class="arrow">›</span></summary>
+        <div class="edu-body">
+          <p>Bagi musafir yang memenuhi syarat jarak dan durasi tertentu menurut mazhab masing-masing, syariat memberi keringanan berupa:</p>
+          <ul>
+            <li><strong>Qashar:</strong> meringkas sholat empat rakaat (Dzuhur, Ashar, Isya) menjadi dua rakaat, berdasarkan riwayat praktik Nabi ﷺ dan para sahabat ketika bersafar.</li>
+            <li><strong>Jama' Taqdim:</strong> menggabungkan dua sholat (Dzuhur-Ashar atau Maghrib-Isya) pada waktu yang lebih awal.</li>
+            <li><strong>Jama' Ta'khir:</strong> menggabungkan keduanya pada waktu yang lebih akhir.</li>
+          </ul>
+          <p>Dalam praktiknya, jadwal waktu sholat hasil hisab tetap menjadi acuan batas masing-masing waktu; jama' dan qashar adalah keringanan pelaksanaan rakaat dan penggabungan waktu, bukan perubahan pada batas waktu astronomis itu sendiri. Musafir disarankan menggunakan koordinat lokasi terkini (bukan lokasi asal) untuk hasil yang akurat.</p>
+        </div>
+      </details>
+
+      <details class="edu">
+        <summary>Telaah: Waktu Jam vs Posisi Matahari <span class="arrow">›</span></summary>
+        <div class="edu-body">
+          <p>Jam dinding menunjukkan <em>waktu zona</em> (mean time) yang diseragamkan berdasarkan satu meridian acuan (misalnya WIB mengacu pada bujur 105°BT), sedangkan waktu sholat ditentukan oleh <em>posisi matahari sesungguhnya</em> (waktu matahari hakiki) di lokasi spesifik. Dua hal ini hampir selalu berselisih karena dua faktor:</p>
+          <h4>1. Koreksi bujur (perbedaan letak terhadap meridian acuan)</h4>
+          <p>Setiap selisih 1° bujur dari meridian acuan zona waktu menggeser waktu matahari hakiki sekitar 4 menit. Kota yang terletak di sisi barat meridian acuan mengalami waktu matahari yang "lebih lambat" dibanding jam zona, dan sebaliknya.</p>
+          <h4>2. Equation of Time (perata waktu matahari)</h4>
+          <p>Karena orbit bumi berbentuk elips dan sumbu bumi miring, lama hari matahari sesungguhnya berubah-ubah sepanjang tahun, menyebabkan selisih antara waktu matahari hakiki dan waktu matahari rata-rata yang bisa mencapai sekitar ±16 menit, bergantung tanggal. Inilah sebabnya jadwal sholat tidak bergeser secara linear meski matahari "seharusnya" terbit-terbenam pada jam yang relatif tetap.</p>
+          <p>Kalkulator pada halaman ini menghitung kedua koreksi tersebut secara otomatis setiap hari berdasarkan tanggal dan koordinat yang dimasukkan, sehingga hasilnya merepresentasikan posisi matahari hakiki — bukan sekadar interpolasi jam.</p>
+        </div>
+      </details>
+
+    </div>
+  </div>
+
+  <!-- ============ INPUT FORM ============ -->
+  <div class="section" id="kalkulator">
+    <div class="section-head"><div class="num">۲</div><h2>Kalkulator Jadwal</h2><div class="divider"></div></div>
+
+    <div class="card form-card">
+      <div class="mode-toggle">
+        <button type="button" class="mode-btn active" id="btnMasehi" onclick="setMode('masehi')">
+          Tahun Masehi
+          <small>Jadwal sholat bulanan sepanjang tahun Masehi</small>
+        </button>
+        <button type="button" class="mode-btn" id="btnHijriyah" onclick="setMode('hijriyah')">
+          Tahun Hijriyah
+          <small>Jadwal imsakiyah / bulan Hijriyah tertentu</small>
+        </button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="lat">Lintang (Latitude)</label>
+          <input type="number" id="lat" step="0.0001" value="-6.9667" placeholder="-6.9667">
+          <div class="hint">Positif = Lintang Utara, Negatif = Lintang Selatan</div>
+        </div>
+        <div class="field">
+          <label for="lon">Bujur (Longitude)</label>
+          <input type="number" id="lon" step="0.0001" value="110.4167" placeholder="110.4167">
+          <div class="hint">Positif = Bujur Timur, Negatif = Bujur Barat</div>
+        </div>
+        <div class="field">
+          <label for="tz">Zona Waktu (UTC)</label>
+          <input type="number" id="tz" step="0.5" value="7">
+          <div class="hint">WIB=+7, WITA=+8, WIT=+9</div>
+        </div>
+        <div class="field">
+          <label for="loc">Nama Lokasi (opsional)</label>
+          <input type="text" id="loc" placeholder="Semarang, Jawa Tengah" style="font-family:'Mulish',sans-serif;">
+        </div>
+        <div class="field">
+          <label for="ihtiyat">Ihtiyat (menit)</label>
+          <input type="number" id="ihtiyat" step="1" min="0" max="10" value="2">
+          <div class="hint">Standar Kemenag: 2 menit</div>
+        </div>
+
+        <div class="field" id="fieldMasehiYear">
+          <label for="tahunMasehi">Tahun Masehi</label>
+          <input type="number" id="tahunMasehi" value="2026" min="1900" max="2200">
+        </div>
+        <div class="field" id="fieldMasehiMonth">
+          <label for="bulanMasehi">Bulan</label>
+          <select id="bulanMasehi">
+            <option value="1">Januari</option><option value="2">Februari</option><option value="3">Maret</option>
+            <option value="4">April</option><option value="5">Mei</option><option value="6">Juni</option>
+            <option value="7" selected>Juli</option><option value="8">Agustus</option><option value="9">September</option>
+            <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+          </select>
+        </div>
+
+        <div class="field hidden" id="fieldHijriYear">
+          <label for="tahunHijri">Tahun Hijriyah</label>
+          <input type="number" id="tahunHijri" value="1448" min="1300" max="1600">
+        </div>
+        <div class="field hidden" id="fieldHijriMonth">
+          <label for="bulanHijri">Bulan Hijriyah</label>
+          <select id="bulanHijri">
+            <option value="1">Muharram</option><option value="2">Safar</option><option value="3">Rabiul Awal</option>
+            <option value="4">Rabiul Akhir</option><option value="5">Jumadil Awal</option><option value="6">Jumadil Akhir</option>
+            <option value="7">Rajab</option><option value="8">Sya'ban</option><option value="9" selected>Ramadan</option>
+            <option value="10">Syawal</option><option value="11">Dzulqa'dah</option><option value="12">Dzulhijjah</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="generateSchedule()">✦ Buat Jadwal</button>
+    </div>
+  </div>
+
+  <!-- ============ RESULT ============ -->
+  <div class="section" id="hasil">
+    <div class="section-head"><div class="num">۳</div><h2>Hasil Jadwal</h2><div class="divider"></div></div>
+
+    <div id="metaArea" class="meta-strip"></div>
+
+    <div class="table-frame">
+      <span class="corner-tl"></span><span class="corner-tr"></span><span class="corner-bl"></span><span class="corner-br"></span>
+      <div class="table-scroll">
+        <table class="sholat" id="tabelHasil">
+          <thead>
+            <tr>
+              <th>Hari</th>
+              <th>Tanggal Masehi</th>
+              <th>Tanggal Hijriyah</th>
+              <th>Imsak</th>
+              <th>Subuh</th>
+              <th>Terbit</th>
+              <th>Dhuha</th>
+              <th>Dzuhur</th>
+              <th>Ashar</th>
+              <th>Maghrib</th>
+              <th>Isya</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyHasil">
+            <tr><td colspan="11" style="padding:30px;color:var(--ink-soft);font-family:'Mulish',sans-serif;">Isi data lokasi &amp; periode di atas, lalu klik "Buat Jadwal".</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background:#EADFB8"></span> Baris hari Jumat</span>
+      <span><span class="dot" style="background:var(--maroon)"></span> Tanggal disorot merah = berada dalam bulan Ramadan</span>
+      <span>* tanda = koreksi otomatis wilayah lintang ekstrem</span>
+    </div>
+
+    <div class="foot-note" id="footNote"></div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="ar">وَأَقِمِ الصَّلَاةَ لِذِكْرِي</div>
+  Mawāqīt — Kalkulator Waktu Sholat berbasis hisab astronomis dengan kriteria mengikuti pedoman Kementerian Agama RI.<br>
+  Hasil hisab bersifat estimasi astronomis; untuk keperluan ibadah resmi (khususnya penetapan awal Ramadan/Syawal), tetap rujuk pengumuman sidang isbat Kementerian Agama RI.
+</footer>
+
+<script>
+/* ===================== STAR PATTERN (decorative) ===================== */
+document.documentElement.style.setProperty('--star-pattern',
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23E7C45F' stroke-width='1'%3E%3Cpath d='M45 5 L60 30 L85 30 L65 47 L75 75 L45 58 L15 75 L25 47 L5 30 L30 30 Z'/%3E%3C/g%3E%3C/svg%3E\")"
+);
+
+/* ===================== MODE SWITCH ===================== */
+function setMode(mode){
+  const isMasehi = mode === 'masehi';
+  document.getElementById('btnMasehi').classList.toggle('active', isMasehi);
+  document.getElementById('btnHijriyah').classList.toggle('active', !isMasehi);
+  document.getElementById('fieldMasehiYear').classList.toggle('hidden', !isMasehi);
+  document.getElementById('fieldMasehiMonth').classList.toggle('hidden', !isMasehi);
+  document.getElementById('fieldHijriYear').classList.toggle('hidden', isMasehi);
+  document.getElementById('fieldHijriMonth').classList.toggle('hidden', isMasehi);
+  window._mode = mode;
+}
+window._mode = 'masehi';
+
+/* ===================== ASTRONOMY HELPERS ===================== */
+function fixAngle(a){ a = a - 360*Math.floor(a/360); return a<0? a+360 : a; }
+function fixHour(h){ h = h - 24*Math.floor(h/24); return h<0? h+24 : h; }
+const dtr = d => d*Math.PI/180;
+const rtd = r => r*180/Math.PI;
+const dsin = d => Math.sin(dtr(d));
+const dcos = d => Math.cos(dtr(d));
+const dtan = d => Math.tan(dtr(d));
+const darcsin = x => rtd(Math.asin(x));
+const darccos = x => rtd(Math.acos(x));
+const darccot = x => rtd(Math.atan(1/x));
+const darctan2 = (y,x) => rtd(Math.atan2(y,x));
+
+function julianDay(y,m,d){
+  if(m<=2){ y-=1; m+=12; }
+  const A = Math.floor(y/100);
+  const B = 2 - A + Math.floor(A/4);
+  return Math.floor(365.25*(y+4716)) + Math.floor(30.6001*(m+1)) + d + B - 1524.5;
+}
+function jdToGregorian(jd){
+  jd += 0.5;
+  const Z = Math.floor(jd);
+  const F = jd - Z;
+  let A;
+  if(Z < 2299161){ A = Z; } else {
+    const alpha = Math.floor((Z - 1867216.25)/36524.25);
+    A = Z + 1 + alpha - Math.floor(alpha/4);
+  }
+  const B = A + 1524;
+  const C = Math.floor((B-122.1)/365.25);
+  const D = Math.floor(365.25*C);
+  const E = Math.floor((B-D)/30.6001);
+  const day = B - D - Math.floor(30.6001*E) + F;
+  const month = (E<14)? E-1 : E-13;
+  const year = (month>2)? C-4716 : C-4715;
+  return {year, month, day:Math.floor(day)};
+}
+function dayOfWeek(y,m,d){
+  const t=[0,3,2,5,0,3,5,1,4,6,2,4];
+  let yy=y;
+  if(m<3) yy--;
+  return ((yy + Math.floor(yy/4) - Math.floor(yy/100) + Math.floor(yy/400) + t[m-1] + d) % 7 + 7) % 7;
+}
+function sunPosition(jd){
+  const D = jd - 2451545.0;
+  const g = fixAngle(357.529 + 0.98560028*D);
+  const q = fixAngle(280.459 + 0.98564736*D);
+  const L = fixAngle(q + 1.915*dsin(g) + 0.020*dsin(2*g));
+  const e = 23.439 - 0.00000036*D;
+  const RA = darctan2(dcos(e)*dsin(L), dcos(L))/15;
+  const eqt = q/15 - fixHour(RA);
+  const decl = darcsin(dsin(e)*dsin(L));
+  return {decl, eqt};
+}
+function hourAngle(angle, lat, decl){
+  const val = (-dsin(angle) - dsin(lat)*dsin(decl)) / (dcos(lat)*dcos(decl));
+  if(val < -1 || val > 1) return null;
+  return darccos(val)/15;
+}
+
+/* ===================== HIJRI <-> JD (tabular/Kuwaiti algorithm) ===================== */
+const ISLAMIC_EPOCH = 1948439.5;
+function hijriToJD(year, month, day){
+  return day + Math.ceil(29.5*(month-1)) + (year-1)*354 + Math.floor((3+11*year)/30) + ISLAMIC_EPOCH - 1;
+}
+function jdToHijri(jdIn){
+  const jd = Math.floor(jdIn) + 0.5;
+  let year = Math.floor((30*(jd-ISLAMIC_EPOCH)+10646)/10631);
+  let month = Math.min(12, Math.ceil((jd - (29 + hijriToJD(year,1,1)))/29.5)+1);
+  let day = Math.round(jd - hijriToJD(year,month,1) + 1);
+  return {year, month, day};
+}
+function hijriMonthLength(year, month){
+  const nextY = month===12? year+1 : year;
+  const nextM = month===12? 1 : month+1;
+  return hijriToJD(nextY,nextM,1) - hijriToJD(year,month,1);
+}
+
+const HARI_ID = ['Minggu','Senin','Selasa','Rabu','Kamis',"Jum'at",'Sabtu'];
+const BULAN_M = ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const BULAN_H = ['','Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab',"Sya'ban",'Ramadan','Syawal',"Dzulqa'dah",'Dzulhijjah'];
+
+/* ===================== PRAYER TIME ENGINE ===================== */
+const ANGLE_FAJR = 20, ANGLE_ISHA = 18, ANGLE_SUN = 1, ANGLE_DHUHA = 4.5, ASR_FACTOR = 1;
+const POLAR_LIMIT = 48; // fallback latitude clamp for extreme-latitude regions
+
+function toHM(t){
+  if(t===null || isNaN(t)) return '—';
+  t = fixHour(t);
+  let h = Math.floor(t);
+  let m = Math.round((t-h)*60);
+  if(m===60){ m=0; h+=1; }
+  h = Math.floor(fixHour(h));
+  return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+}
+
+function computeDay(y, m, d, lat, lon, tz, ihtiyatMin){
+  const jd = julianDay(y,m,d);
+  let useLat = lat;
+  let clamped = false;
+  let {decl, eqt} = sunPosition(jd);
+
+  function angleTime(angle){
+    let ha = hourAngle(angle, useLat, decl);
+    if(ha === null){
+      clamped = true;
+      const fallbackLat = (lat<0? -1:1)*POLAR_LIMIT;
+      ha = hourAngle(angle, fallbackLat, decl);
+    }
+    return ha;
+  }
+
+  const dhuhr = 12 + tz - lon/15 - eqt;
+  const haFajr = angleTime(ANGLE_FAJR);
+  const haSun  = angleTime(ANGLE_SUN);
+  const haDhuha= angleTime(-ANGLE_DHUHA); // sun above horizon -> negative angle in this convention
+  const haIsha = angleTime(ANGLE_ISHA);
+  const asrAngle = darccot(ASR_FACTOR + dtan(Math.abs(lat-decl)));
+  const haAsr = angleTime(-asrAngle);
+
+  const ihtiyat = ihtiyatMin/60;
+  const fajr   = haFajr===null? null : dhuhr - haFajr;
+  const sunrise= haSun===null? null : dhuhr - haSun;
+  const dhuha  = haDhuha===null? null : dhuhr - haDhuha;
+  const asr    = haAsr===null? null : dhuhr + haAsr;
+  const maghrib= haSun===null? null : dhuhr + haSun;
+  const isha   = haIsha===null? null : dhuhr + haIsha;
+
+  return {
+    imsak: fajr===null? null : fajr - (10/60) - ihtiyat,
+    subuh: fajr===null? null : fajr + ihtiyat,
+    terbit: sunrise===null? null : sunrise - ihtiyat,
+    dhuha: dhuha===null? null : dhuha - ihtiyat,
+    dzuhur: dhuhr + ihtiyat,
+    ashar: asr===null? null : asr + ihtiyat,
+    maghrib: maghrib===null? null : maghrib + ihtiyat,
+    isya: isha===null? null : isha + ihtiyat,
+    clamped
+  };
+}
+
+/* ===================== TABLE RENDERING ===================== */
+function rowHTML(y,m,d, times, isFriday, isRamadan){
+  const hj = jdToHijri(julianDay(y,m,d));
+  const dow = dayOfWeek(y,m,d);
+  const flagClass = (isFriday?' friday':'') + (isRamadan?' ramadan-row':'');
+  const flag = times.clamped ? '*' : '';
+  return `<tr class="${flagClass.trim()}">
+    <td class="daycell">${HARI_ID[dow]}</td>
+    <td class="daycell">${d} ${BULAN_M[m]} ${y}</td>
+    <td class="hijricell">${hj.day} ${BULAN_H[hj.month]} ${hj.year} H</td>
+    <td>${toHM(times.imsak)}${flag}</td>
+    <td>${toHM(times.subuh)}${flag}</td>
+    <td>${toHM(times.terbit)}${flag}</td>
+    <td>${toHM(times.dhuha)}</td>
+    <td>${toHM(times.dzuhur)}</td>
+    <td>${toHM(times.ashar)}</td>
+    <td>${toHM(times.maghrib)}${flag}</td>
+    <td>${toHM(times.isya)}${flag}</td>
+  </tr>`;
+}
+
+function generateSchedule(){
+  const lat = parseFloat(document.getElementById('lat').value);
+  const lon = parseFloat(document.getElementById('lon').value);
+  const tz  = parseFloat(document.getElementById('tz').value);
+  const ihtiyat = parseFloat(document.getElementById('ihtiyat').value) || 0;
+  const locName = document.getElementById('loc').value.trim();
+
+  if(isNaN(lat) || isNaN(lon) || isNaN(tz)){
+    alert('Mohon isi lintang, bujur, dan zona waktu dengan benar.');
+    return;
+  }
+
+  let rows = '';
+  let title = '';
+  let rangeLabel = '';
+
+  if(window._mode === 'masehi'){
+    const year = parseInt(document.getElementById('tahunMasehi').value);
+    const month = parseInt(document.getElementById('bulanMasehi').value);
+    const daysInMonth = new Date(year, month, 0).getDate();
+    title = `Jadwal Sholat — ${BULAN_M[month]} ${year} M`;
+    rangeLabel = `1–${daysInMonth} ${BULAN_M[month]} ${year}`;
+    for(let d=1; d<=daysInMonth; d++){
+      const times = computeDay(year, month, d, lat, lon, tz, ihtiyat);
+      const dow = dayOfWeek(year,month,d);
+      const hj = jdToHijri(julianDay(year,month,d));
+      rows += rowHTML(year, month, d, times, dow===5, hj.month===9);
+    }
+  } else {
+    const hyear = parseInt(document.getElementById('tahunHijri').value);
+    const hmonth = parseInt(document.getElementById('bulanHijri').value);
+    const startJD = hijriToJD(hyear, hmonth, 1);
+    const len = hijriMonthLength(hyear, hmonth);
+    title = (hmonth===9? 'Jadwal Imsakiyah Ramadan — ' : 'Jadwal Sholat — ') + `${BULAN_H[hmonth]} ${hyear} H`;
+    const gStart = jdToGregorian(startJD);
+    const gEnd = jdToGregorian(startJD+len-1);
+    rangeLabel = `${gStart.day} ${BULAN_M[gStart.month]} ${gStart.year} – ${gEnd.day} ${BULAN_M[gEnd.month]} ${gEnd.year} M`;
+    for(let i=0; i<len; i++){
+      const jd = startJD + i;
+      const g = jdToGregorian(jd);
+      const times = computeDay(g.year, g.month, g.day, lat, lon, tz, ihtiyat);
+      const dow = dayOfWeek(g.year,g.month,g.day);
+      rows += rowHTML(g.year, g.month, g.day, times, dow===5, hmonth===9);
+    }
+  }
+
+  document.getElementById('tbodyHasil').innerHTML = rows;
+
+  document.getElementById('metaArea').innerHTML = `
+    <div class="meta-chip"><div class="k">Jadwal</div><div class="v" style="font-size:13px">${title}</div></div>
+    <div class="meta-chip"><div class="k">Periode</div><div class="v" style="font-size:13px">${rangeLabel}</div></div>
+    <div class="meta-chip"><div class="k">Lokasi</div><div class="v" style="font-size:13px">${locName || 'Tanpa nama'}</div></div>
+    <div class="meta-chip"><div class="k">Lintang</div><div class="v">${lat.toFixed(4)}°</div></div>
+    <div class="meta-chip"><div class="k">Bujur</div><div class="v">${lon.toFixed(4)}°</div></div>
+    <div class="meta-chip"><div class="k">Zona Waktu</div><div class="v">UTC ${tz>=0?'+':''}${tz}</div></div>
+    <div class="meta-chip"><div class="k">Ihtiyat</div><div class="v">${ihtiyat} menit</div></div>
+    <div class="meta-chip"><div class="k">Kriteria Sudut</div><div class="v" style="font-size:12px">Subuh -20° • Isya -18°</div></div>
+  `;
+
+  document.getElementById('footNote').innerHTML = `
+    <h4>Keterangan &amp; Cakupan Berlakunya Jadwal</h4>
+    <ul>
+      <li><strong>Koordinat acuan:</strong> Lintang ${lat.toFixed(4)}°, Bujur ${lon.toFixed(4)}° (zona UTC${tz>=0?'+':''}${tz})${locName? ' — '+locName : ''}.</li>
+      <li><strong>Ihtiyat:</strong> ${ihtiyat} menit, ditambahkan pada Subuh, Dzuhur, Ashar, Maghrib, dan Isya (membuat waktu sedikit lebih lambat demi kepastian masuk waktu), serta dikurangkan pada Imsak, Terbit, dan Dhuha (membuat waktu sedikit lebih awal demi kehati-hatian batas akhir), sesuai konvensi Kementerian Agama RI.</li>
+      <li><strong>Kriteria sudut matahari:</strong> Subuh −20°, Isya −18°, Terbit/Maghrib −1°, Dhuha +4,5°, faktor bayangan Ashar = 1 (mengikuti mazhab Syafi'i, sebagaimana digunakan Kemenag RI).</li>
+      <li><strong>Cakupan wilayah berlaku:</strong> jadwal ini paling akurat untuk koordinat persis yang diinput. Untuk lokasi lain pada radius kurang lebih 10–20 km dengan kondisi geografis dataran yang relatif sama (selisih bujur dan ketinggian kecil), jadwal ini masih dapat dipakai dengan toleransi selisih sekitar 1–2 menit. Untuk daerah pegunungan, dataran tinggi, pesisir dengan ufuk berbeda, atau radius yang lebih luas, dianjurkan menghitung ulang dengan koordinat spesifik karena selisih dapat mencapai beberapa menit.</li>
+      <li><strong>Tanggal Hijriyah</strong> pada tabel dihasilkan dari konversi hisab tabular (kalender sipil), bersifat estimasi kalender dan dapat berbeda ±1 hari dari hasil rukyat/sidang isbat resmi — khusus penetapan awal Ramadan dan Syawal, rujuk pengumuman resmi Kementerian Agama RI.</li>
+      <li><strong>Tanda (*)</strong> pada sel waktu menunjukkan bahwa pada tanggal tersebut posisi matahari di lintang yang diinput tidak mencapai sudut yang dibutuhkan secara alami (kondisi lintang tinggi/ekstrem), sehingga sistem otomatis memakai pendekatan lintang efektif ±48° sebagai fallback (lihat bagian "Kasus Khusus: Sholat di Wilayah Kutub" pada bagian edukasi).</li>
+    </ul>
+  `;
+
+  document.getElementById('hasil').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+setMode('masehi');
+</script>
+</body>
+</html>
