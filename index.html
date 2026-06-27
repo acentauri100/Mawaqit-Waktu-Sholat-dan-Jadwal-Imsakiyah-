@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mawaqit • Jadwal Waktu Sholat &amp; Imsakiyah (Metode Kemenag)</title>
+<title>Mawaqit, Waktu Sholat dan Jadwal Imsakiyah Kontemporer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;800&family=Mulish:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root{
   --bg:#F6F1E4;
@@ -237,6 +238,43 @@ details.edu[open]>summary .arrow{transform:rotate(90deg);}
 .btn-primary:hover{filter:brightness(1.04);}
 .hidden{display:none !important;}
 
+/* ---------- SECTION COLLAPSE TOGGLE ---------- */
+.section-toggle-btn{
+  margin-left:auto;flex:none;
+  display:flex;align-items:center;gap:6px;
+  background:var(--paper);border:1.5px solid var(--gold);
+  color:var(--deep);font-family:'Cairo',sans-serif;font-weight:700;font-size:13px;
+  padding:8px 14px;border-radius:20px;cursor:pointer;
+}
+.section-toggle-btn .chev{transition:transform .25s;font-size:11px;}
+.section-toggle-btn.collapsed .chev{transform:rotate(-90deg);}
+.edu-grid.collapsed{display:none;}
+
+/* ---------- DMS COORDINATE INPUT ---------- */
+.dms-group{display:flex;gap:6px;align-items:stretch;}
+.dms-group input{width:100%;text-align:center;padding:11px 6px;}
+.dms-group select{
+  flex:none;width:62px;padding:11px 4px;
+  border:1.5px solid var(--line);border-radius:9px;background:#fff;
+  font-family:'Cairo',sans-serif;font-weight:700;color:var(--deep);
+}
+.dms-group .unit{
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink-soft);font-size:12px;flex:none;width:14px;
+}
+.field-wide{grid-column:span 2;}
+
+/* ---------- EXPORT BUTTON ---------- */
+.export-bar{display:flex;justify-content:flex-end;margin-top:14px;}
+.btn-export{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,#1D6E4F,#0B3B2E);
+  color:#F6EFD8;border:none;border-radius:10px;
+  padding:11px 18px;font-family:'Cairo',sans-serif;font-weight:700;font-size:14px;
+  cursor:pointer;box-shadow:var(--shadow);
+}
+.btn-export:hover{filter:brightness(1.08);}
+
 /* ---------- RESULT META ---------- */
 .meta-strip{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
@@ -324,9 +362,14 @@ footer .ar{font-family:'Amiri',serif;font-size:18px;color:var(--deep);margin-bot
 
   <!-- ============ EDUCATION SECTION ============ -->
   <div class="section" id="edukasi">
-    <div class="section-head"><div class="num">۱</div><h2>Bekal Ilmu: Mengenal Waktu Sholat</h2><div class="divider"></div></div>
+    <div class="section-head">
+      <div class="num">۱</div><h2>Bekal Ilmu: Mengenal Waktu Sholat</h2><div class="divider"></div>
+      <button type="button" class="section-toggle-btn" id="eduToggleBtn" onclick="toggleEdu()">
+        <span class="chev">▾</span> <span id="eduToggleLabel">Sembunyikan</span>
+      </button>
+    </div>
 
-    <div class="edu-grid">
+    <div class="edu-grid" id="eduGrid">
 
       <details class="edu">
         <summary>Dalil Al-Qur'an tentang Waktu Sholat <span class="arrow">›</span></summary>
@@ -382,16 +425,33 @@ footer .ar{font-family:'Amiri',serif;font-size:18px;color:var(--deep);margin-bot
       <details class="edu">
         <summary>Pendapat Ulama Kontemporer &amp; Lembaga Hisab <span class="arrow">›</span></summary>
         <div class="edu-body">
-          <p>Hampir seluruh ormas dan lembaga keagamaan di Indonesia — termasuk yang berbeda pendapat dalam metode penentuan awal bulan Hijriyah (hisab vs rukyat) — sepakat menggunakan hisab astronomis untuk waktu sholat harian, karena posisi matahari adalah fenomena yang dapat diukur secara objektif dan tidak memerlukan pengamatan visual langsung seperti hilal.</p>
+          <p>Hampir seluruh ormas dan lembaga keagamaan di Indonesia — termasuk yang berbeda pendapat dalam metode penentuan awal bulan Hijriyah (hisab vs rukyat) — sepakat menggunakan hisab astronomis untuk waktu sholat harian, karena posisi matahari adalah fenomena yang dapat diukur secara objektif dan tidak memerlukan pengamatan visual langsung seperti hilal. Perbedaan di antara mereka bukan pada metode (semua memakai hisab), melainkan pada <em>nilai parameter</em> yang dipakai sebagai representasi fajar shadiq dan hilangnya syafaq.</p>
+
+          <h4>Argumentasi Kementerian Agama RI</h4>
+          <p>Kemenag menetapkan kriteria sudut secara nasional melalui Tim Hisab Rukyat (kini terintegrasi dengan riset BRIN) agar seluruh masjid dan lembaga di Indonesia memakai acuan yang sama, menghindari kebingungan jamaah akibat jadwal yang berbeda-beda di satu kota. Argumen utamanya adalah <strong>keseragaman nasional dan kehati-hatian (ihtiyat)</strong>: lebih baik sedikit terlambat masuk waktu (menambah ihtiyat) daripada terlanjur sholat sebelum waktunya tiba. Pada 2022 Kemenag merevisi kriteria fajar dari -20° ke -18° berdasarkan hasil penelitian astronomis terbaru (termasuk observasi cahaya fajar di berbagai titik Indonesia) yang menunjukkan fajar shadiq secara empiris muncul lebih dekat ke -18°, sehingga jadwal Subuh versi terbaru sedikit lebih lambat dibanding kriteria lama.</p>
+
+          <h4>Argumentasi Majelis Tarjih Muhammadiyah</h4>
+          <p>Muhammadiyah dikenal lebih cepat mengadopsi temuan astronomi modern karena prinsip ijtihad yang menekankan kesesuaian dengan fakta empiris (kaidah "al-`ibratu bi haqā'iq al-falak", yakni hukum mengikuti fakta astronomis yang teruji). Majelis Tarjih turut mendukung revisi kriteria fajar mendekati -18° dengan argumen bahwa kriteria -20° dianggap terlalu dini dan tidak didukung pengamatan visual fajar shadiq yang konsisten di berbagai lintang Indonesia.</p>
+
+          <h4>Argumentasi Lajnah Falakiyah Nahdlatul Ulama</h4>
+          <p>NU secara tradisional lebih konservatif dalam isu ihtiyat: argumennya, karena waktu Subuh menjadi batas mulainya puasa dan sholat wajib, sebaiknya kriteria yang dipakai agak lebih awal (mendekati -20°) sebagai bentuk kehati-hatian fikih (al-ihtiyat fi al-`ibadah), meskipun secara astronomis fajar shadiq mungkin baru tampak sedikit lebih lambat. Prinsip ini mengikuti kaidah fikih "ad-dar'u muqaddamun `ala al-jalb" (mencegah kekurangan ibadah lebih didahulukan daripada mengejar kepraktisan).</p>
+
+          <h4>Argumentasi Diyanet İşleri Başkanlığı (Turki)</h4>
+          <p>Diyanet Turki memakai kriteria yang berbeda dari mayoritas dunia Arab/Asia Tenggara: fajar -18° dan Isya -17°, dengan alasan riset astronomi lokal di lintang tinggi Eropa-Asia (Turki berada di lintang yang lebih jauh dari ekuator dibanding Indonesia) menunjukkan syafaq di sana menghilang pada sudut yang sedikit lebih kecil dari -18°. Pendekatan Diyanet ini turut diikuti oleh sejumlah komunitas Muslim di Eropa yang berlintang tinggi, karena kriteria -18°/-20° standar Timur Tengah-Asia kadang menghasilkan waktu Isya yang sangat larut atau bahkan tidak tercapai di musim panas.</p>
+
+          <h4>Argumentasi forum MABIMS (Brunei-Indonesia-Malaysia-Singapura)</h4>
+          <p>Forum kerja sama hisab-rukyat negara serumpun ini mendorong harmonisasi kriteria di kawasan Asia Tenggara agar jamaah lintas negara (yang lintangnya berdekatan) tidak bingung dengan selisih jadwal yang besar. Kriteria lama MABIMS (fajar -20°, Isya -18°) dipakai puluhan tahun sebelum masing-masing negara anggota mulai melakukan kajian ulang independen (termasuk revisi Kemenag RI tahun 2022) berdasarkan data observasi cahaya langit yang lebih presisi memakai sensor digital, bukan lagi sekadar pengamatan mata telanjang.</p>
+
+          <h4>Titik perdebatan yang masih berlangsung</h4>
           <ul>
-            <li><strong>Kementerian Agama RI (Ditjen Bimas Islam &amp; Tim Hisab Rukyat):</strong> menetapkan kriteria sudut standar nasional (Subuh -20°, Isya -18°, faktor bayangan Ashar = 1) yang menjadi acuan resmi jadwal sholat dan imsakiyah di seluruh Indonesia, ditambah nilai ihtiyat sebagai jeda pengaman.</li>
-            <li><strong>Majelis Tarjih Muhammadiyah:</strong> turut mengembangkan hisab waktu sholat dengan kriteria yang relatif sejalan, menekankan akurasi astronomis tinggi.</li>
-            <li><strong>Lajnah Falakiyah Nahdlatul Ulama:</strong> mengembangkan rujukan hisab yang juga digunakan luas di pesantren dan majelis taklim, dengan pendekatan ihtiyat serupa.</li>
-            <li><strong>Lembaga internasional (mis. Majelis Ugama Islam Singapura, JAKIM Malaysia):</strong> umumnya memakai kriteria sudut yang sedikit berbeda (misalnya Subuh -19° hingga -20°), menjelaskan mengapa jadwal antarnegara serumpun bisa berselisih beberapa menit walau lintang berdekatan.</li>
+            <li><strong>Akurasi kriteria fajar:</strong> sejumlah astronom Muslim kontemporer (misalnya hasil riset proyek pengamatan cahaya fajar internasional) mengusulkan sudut fajar shadiq yang bervariasi antara -12° hingga -18° bergantung kondisi atmosfer dan polusi cahaya lokal, jauh lebih kecil dari kriteria klasik -19°/-20° yang banyak dipakai — memunculkan perdebatan apakah jadwal Subuh selama ini "terlalu dini" beberapa menit hingga puluhan menit.</li>
+            <li><strong>Besaran ihtiyat ideal:</strong> sebagian ulama kontemporer menilai ihtiyat 2 menit sudah cukup memadai secara astronomis, sementara sebagian praktik di lapangan (terutama untuk Imsak) menambah jeda yang lebih besar (hingga 10-15 menit) sebagai bentuk kehati-hatian ekstra, yang oleh sebagian ulama lain dipandang berlebihan (ghuluw) karena tidak berdasar nash yang tegas.</li>
+            <li><strong>Standardisasi vs lokalitas:</strong> ada pula pandangan bahwa kriteria sudut semestinya disesuaikan per-lintang/iklim (lokal), bukan satu angka untuk seluruh dunia, karena ketebalan atmosfer dan tingkat polusi cahaya berbeda signifikan antara kota tropis dataran rendah dan kota lintang tinggi.</li>
           </ul>
-          <p>Perdebatan kontemporer yang masih berlangsung umumnya berkisar pada: (1) apakah kriteria fajar -20° terlalu dini dibanding pengamatan visual modern di sejumlah lokasi (sejumlah studi astronomi mengusulkan revisi ke -18° hingga -15°), dan (2) besaran ihtiyat yang ideal agar tidak berlebihan namun tetap aman.</p>
+          <div class="note-box">Karena perbedaan kriteria ini bersifat ijtihadi (hasil penalaran ulama terhadap data astronomis), kalkulator pada halaman ini menyediakan pilihan kriteria sudut (Kemenag, MABIMS lama, NU, Muhammadiyah, Turki) agar pengguna dapat membandingkan dan memilih sesuai keyakinan/lembaga rujukan masing-masing.</div>
         </div>
       </details>
+
 
       <details class="edu">
         <summary>Kasus Khusus: Sholat di Luar Angkasa <span class="arrow">›</span></summary>
@@ -467,15 +527,37 @@ footer .ar{font-family:'Amiri',serif;font-size:18px;color:var(--deep);margin-bot
       </div>
 
       <div class="form-grid">
-        <div class="field">
-          <label for="lat">Lintang (Latitude)</label>
-          <input type="number" id="lat" step="0.0001" value="-6.9667" placeholder="-6.9667">
-          <div class="hint">Positif = Lintang Utara, Negatif = Lintang Selatan</div>
+        <div class="field field-wide">
+          <label>Lintang Tempat</label>
+          <div class="dms-group">
+            <input type="number" id="latDeg" min="0" max="90" value="6" placeholder="°">
+            <div class="unit">°</div>
+            <input type="number" id="latMin" min="0" max="59" value="58" placeholder="'">
+            <div class="unit">'</div>
+            <input type="number" id="latSec" min="0" max="59" value="0" step="0.1" placeholder='"'>
+            <div class="unit">"</div>
+            <select id="latDir">
+              <option value="1">LU</option>
+              <option value="-1" selected>LS</option>
+            </select>
+          </div>
+          <div class="hint">LU = Lintang Utara, LS = Lintang Selatan</div>
         </div>
-        <div class="field">
-          <label for="lon">Bujur (Longitude)</label>
-          <input type="number" id="lon" step="0.0001" value="110.4167" placeholder="110.4167">
-          <div class="hint">Positif = Bujur Timur, Negatif = Bujur Barat</div>
+        <div class="field field-wide">
+          <label>Bujur Tempat</label>
+          <div class="dms-group">
+            <input type="number" id="lonDeg" min="0" max="180" value="110" placeholder="°">
+            <div class="unit">°</div>
+            <input type="number" id="lonMin" min="0" max="59" value="25" placeholder="'">
+            <div class="unit">'</div>
+            <input type="number" id="lonSec" min="0" max="59" value="0" step="0.1" placeholder='"'>
+            <div class="unit">"</div>
+            <select id="lonDir">
+              <option value="1" selected>BT</option>
+              <option value="-1">BB</option>
+            </select>
+          </div>
+          <div class="hint">BT = Bujur Timur, BB = Bujur Barat</div>
         </div>
         <div class="field">
           <label for="tz">Zona Waktu (UTC)</label>
@@ -490,6 +572,17 @@ footer .ar{font-family:'Amiri',serif;font-size:18px;color:var(--deep);margin-bot
           <label for="ihtiyat">Ihtiyat (menit)</label>
           <input type="number" id="ihtiyat" step="1" min="0" max="10" value="2">
           <div class="hint">Standar Kemenag: 2 menit</div>
+        </div>
+        <div class="field field-wide">
+          <label for="kriteria">Kriteria Sudut Hisab</label>
+          <select id="kriteria">
+            <option value="kemenag" selected>Kemenag RI (2022, terbaru) — Subuh -18°, Isya -18°</option>
+            <option value="mabims_lama">MABIMS (kriteria lama) — Subuh -20°, Isya -18°</option>
+            <option value="nu">NU / Lajnah Falakiyah PBNU — Subuh -20°, Isya -18°</option>
+            <option value="muhammadiyah">Muhammadiyah / Majelis Tarjih — Subuh -18°, Isya -18°</option>
+            <option value="turkiye">Turki / Diyanet İşleri — Subuh -18°, Isya -17°</option>
+          </select>
+          <div class="hint">Memengaruhi waktu Subuh, Imsak, dan Isya pada tabel hasil</div>
         </div>
 
         <div class="field" id="fieldMasehiYear">
@@ -527,9 +620,13 @@ footer .ar{font-family:'Amiri',serif;font-size:18px;color:var(--deep);margin-bot
 
   <!-- ============ RESULT ============ -->
   <div class="section" id="hasil">
-    <div class="section-head"><div class="num">۳</div><h2>Hasil Jadwal</h2><div class="divider"></div></div>
+    <div class="section-head"><div class="num">۳</div><h2>Hasil Jadwal Waktu Sholat</h2><div class="divider"></div></div>
 
     <div id="metaArea" class="meta-strip"></div>
+
+    <div class="export-bar">
+      <button class="btn-export" onclick="exportToExcel()">⬇ Export ke Excel (.xlsx)</button>
+    </div>
 
     <div class="table-frame">
       <span class="corner-tl"></span><span class="corner-tr"></span><span class="corner-bl"></span><span class="corner-br"></span>
@@ -578,6 +675,16 @@ footer .ar{font-family:'Amiri',serif;font-size:18px;color:var(--deep);margin-bot
 document.documentElement.style.setProperty('--star-pattern',
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23E7C45F' stroke-width='1'%3E%3Cpath d='M45 5 L60 30 L85 30 L65 47 L75 75 L45 58 L15 75 L25 47 L5 30 L30 30 Z'/%3E%3C/g%3E%3C/svg%3E\")"
 );
+
+/* ===================== EDU SECTION COLLAPSE ===================== */
+function toggleEdu(){
+  const grid = document.getElementById('eduGrid');
+  const btn = document.getElementById('eduToggleBtn');
+  const label = document.getElementById('eduToggleLabel');
+  const collapsed = grid.classList.toggle('collapsed');
+  btn.classList.toggle('collapsed', collapsed);
+  label.textContent = collapsed ? 'Tampilkan' : 'Sembunyikan';
+}
 
 /* ===================== MODE SWITCH ===================== */
 function setMode(mode){
@@ -675,7 +782,14 @@ const BULAN_M = ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Ag
 const BULAN_H = ['','Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab',"Sya'ban",'Ramadan','Syawal',"Dzulqa'dah",'Dzulhijjah'];
 
 /* ===================== PRAYER TIME ENGINE ===================== */
-const ANGLE_FAJR = 20, ANGLE_ISHA = 18, ANGLE_SUN = 1, ANGLE_DHUHA = 4.5, ASR_FACTOR = 1;
+const CRITERIA = {
+  kemenag:      { label:'Kemenag RI (2022, terbaru)', fajr:18, isha:18 },
+  mabims_lama:  { label:'MABIMS (kriteria lama)',      fajr:20, isha:18 },
+  nu:           { label:'NU / Lajnah Falakiyah PBNU',  fajr:20, isha:18 },
+  muhammadiyah: { label:'Muhammadiyah / Majelis Tarjih', fajr:18, isha:18 },
+  turkiye:      { label:'Turki / Diyanet İşleri',      fajr:18, isha:17 },
+};
+const ANGLE_SUN = 1, ANGLE_DHUHA = 4.5, ASR_FACTOR = 1;
 const POLAR_LIMIT = 48; // fallback latitude clamp for extreme-latitude regions
 
 function toHM(t){
@@ -688,7 +802,7 @@ function toHM(t){
   return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
 }
 
-function computeDay(y, m, d, lat, lon, tz, ihtiyatMin){
+function computeDay(y, m, d, lat, lon, tz, ihtiyatMin, fajrAngle, ishaAngle){
   const jd = julianDay(y,m,d);
   let useLat = lat;
   let clamped = false;
@@ -705,10 +819,10 @@ function computeDay(y, m, d, lat, lon, tz, ihtiyatMin){
   }
 
   const dhuhr = 12 + tz - lon/15 - eqt;
-  const haFajr = angleTime(ANGLE_FAJR);
+  const haFajr = angleTime(fajrAngle);
   const haSun  = angleTime(ANGLE_SUN);
   const haDhuha= angleTime(-ANGLE_DHUHA); // sun above horizon -> negative angle in this convention
-  const haIsha = angleTime(ANGLE_ISHA);
+  const haIsha = angleTime(ishaAngle);
   const asrAngle = darccot(ASR_FACTOR + dtan(Math.abs(lat-decl)));
   const haAsr = angleTime(-asrAngle);
 
@@ -754,12 +868,28 @@ function rowHTML(y,m,d, times, isFriday, isRamadan){
   </tr>`;
 }
 
+function dmsToDecimal(deg, min, sec, dir){
+  return dir * (Math.abs(deg) + Math.abs(min)/60 + Math.abs(sec)/3600);
+}
+
 function generateSchedule(){
-  const lat = parseFloat(document.getElementById('lat').value);
-  const lon = parseFloat(document.getElementById('lon').value);
+  const latDeg = parseFloat(document.getElementById('latDeg').value) || 0;
+  const latMin = parseFloat(document.getElementById('latMin').value) || 0;
+  const latSec = parseFloat(document.getElementById('latSec').value) || 0;
+  const latDir = parseFloat(document.getElementById('latDir').value);
+  const lonDeg = parseFloat(document.getElementById('lonDeg').value) || 0;
+  const lonMin = parseFloat(document.getElementById('lonMin').value) || 0;
+  const lonSec = parseFloat(document.getElementById('lonSec').value) || 0;
+  const lonDir = parseFloat(document.getElementById('lonDir').value);
+  const lat = dmsToDecimal(latDeg, latMin, latSec, latDir);
+  const lon = dmsToDecimal(lonDeg, lonMin, lonSec, lonDir);
   const tz  = parseFloat(document.getElementById('tz').value);
   const ihtiyat = parseFloat(document.getElementById('ihtiyat').value) || 0;
   const locName = document.getElementById('loc').value.trim();
+  const kriteriaKey = document.getElementById('kriteria').value;
+  const kriteria = CRITERIA[kriteriaKey];
+  const latLabel = `${latDeg}°${latMin}'${latSec}" ${latDir<0?'LS':'LU'}`;
+  const lonLabel = `${lonDeg}°${lonMin}'${lonSec}" ${lonDir<0?'BB':'BT'}`;
 
   if(isNaN(lat) || isNaN(lon) || isNaN(tz)){
     alert('Mohon isi lintang, bujur, dan zona waktu dengan benar.');
@@ -777,7 +907,7 @@ function generateSchedule(){
     title = `Jadwal Sholat — ${BULAN_M[month]} ${year} M`;
     rangeLabel = `1–${daysInMonth} ${BULAN_M[month]} ${year}`;
     for(let d=1; d<=daysInMonth; d++){
-      const times = computeDay(year, month, d, lat, lon, tz, ihtiyat);
+      const times = computeDay(year, month, d, lat, lon, tz, ihtiyat, kriteria.fajr, kriteria.isha);
       const dow = dayOfWeek(year,month,d);
       const hj = jdToHijri(julianDay(year,month,d));
       rows += rowHTML(year, month, d, times, dow===5, hj.month===9);
@@ -794,7 +924,7 @@ function generateSchedule(){
     for(let i=0; i<len; i++){
       const jd = startJD + i;
       const g = jdToGregorian(jd);
-      const times = computeDay(g.year, g.month, g.day, lat, lon, tz, ihtiyat);
+      const times = computeDay(g.year, g.month, g.day, lat, lon, tz, ihtiyat, kriteria.fajr, kriteria.isha);
       const dow = dayOfWeek(g.year,g.month,g.day);
       rows += rowHTML(g.year, g.month, g.day, times, dow===5, hmonth===9);
     }
@@ -806,19 +936,19 @@ function generateSchedule(){
     <div class="meta-chip"><div class="k">Jadwal</div><div class="v" style="font-size:13px">${title}</div></div>
     <div class="meta-chip"><div class="k">Periode</div><div class="v" style="font-size:13px">${rangeLabel}</div></div>
     <div class="meta-chip"><div class="k">Lokasi</div><div class="v" style="font-size:13px">${locName || 'Tanpa nama'}</div></div>
-    <div class="meta-chip"><div class="k">Lintang</div><div class="v">${lat.toFixed(4)}°</div></div>
-    <div class="meta-chip"><div class="k">Bujur</div><div class="v">${lon.toFixed(4)}°</div></div>
+    <div class="meta-chip"><div class="k">Lintang</div><div class="v" style="font-size:13px">${latLabel}</div></div>
+    <div class="meta-chip"><div class="k">Bujur</div><div class="v" style="font-size:13px">${lonLabel}</div></div>
     <div class="meta-chip"><div class="k">Zona Waktu</div><div class="v">UTC ${tz>=0?'+':''}${tz}</div></div>
     <div class="meta-chip"><div class="k">Ihtiyat</div><div class="v">${ihtiyat} menit</div></div>
-    <div class="meta-chip"><div class="k">Kriteria Sudut</div><div class="v" style="font-size:12px">Subuh -20° • Isya -18°</div></div>
+    <div class="meta-chip"><div class="k">Kriteria Sudut</div><div class="v" style="font-size:12px">${kriteria.label}: Subuh −${kriteria.fajr}° • Isya −${kriteria.isha}°</div></div>
   `;
 
   document.getElementById('footNote').innerHTML = `
     <h4>Keterangan &amp; Cakupan Berlakunya Jadwal</h4>
     <ul>
-      <li><strong>Koordinat acuan:</strong> Lintang ${lat.toFixed(4)}°, Bujur ${lon.toFixed(4)}° (zona UTC${tz>=0?'+':''}${tz})${locName? ' — '+locName : ''}.</li>
+      <li><strong>Koordinat acuan:</strong> Lintang ${latLabel} (${lat.toFixed(5)}°), Bujur ${lonLabel} (${lon.toFixed(5)}°), zona UTC${tz>=0?'+':''}${tz}${locName? ' — '+locName : ''}.</li>
+      <li><strong>Kriteria sudut yang dipakai:</strong> ${kriteria.label} — Subuh/Imsak −${kriteria.fajr}°, Isya −${kriteria.isha}°, Terbit/Maghrib −1°, Dhuha +4,5°, faktor bayangan Ashar = 1 (mazhab Syafi'i). Pilihan kriteria dapat memengaruhi waktu Subuh dan Isya hingga selisih beberapa menit dibanding kriteria lain — lihat penjelasan argumentasi masing-masing lembaga pada bagian "Bekal Ilmu" di atas.</li>
       <li><strong>Ihtiyat:</strong> ${ihtiyat} menit, ditambahkan pada Subuh, Dzuhur, Ashar, Maghrib, dan Isya (membuat waktu sedikit lebih lambat demi kepastian masuk waktu), serta dikurangkan pada Imsak, Terbit, dan Dhuha (membuat waktu sedikit lebih awal demi kehati-hatian batas akhir), sesuai konvensi Kementerian Agama RI.</li>
-      <li><strong>Kriteria sudut matahari:</strong> Subuh −20°, Isya −18°, Terbit/Maghrib −1°, Dhuha +4,5°, faktor bayangan Ashar = 1 (mengikuti mazhab Syafi'i, sebagaimana digunakan Kemenag RI).</li>
       <li><strong>Cakupan wilayah berlaku:</strong> jadwal ini paling akurat untuk koordinat persis yang diinput. Untuk lokasi lain pada radius kurang lebih 10–20 km dengan kondisi geografis dataran yang relatif sama (selisih bujur dan ketinggian kecil), jadwal ini masih dapat dipakai dengan toleransi selisih sekitar 1–2 menit. Untuk daerah pegunungan, dataran tinggi, pesisir dengan ufuk berbeda, atau radius yang lebih luas, dianjurkan menghitung ulang dengan koordinat spesifik karena selisih dapat mencapai beberapa menit.</li>
       <li><strong>Tanggal Hijriyah</strong> pada tabel dihasilkan dari konversi hisab tabular (kalender sipil), bersifat estimasi kalender dan dapat berbeda ±1 hari dari hasil rukyat/sidang isbat resmi — khusus penetapan awal Ramadan dan Syawal, rujuk pengumuman resmi Kementerian Agama RI.</li>
       <li><strong>Tanda (*)</strong> pada sel waktu menunjukkan bahwa pada tanggal tersebut posisi matahari di lintang yang diinput tidak mencapai sudut yang dibutuhkan secara alami (kondisi lintang tinggi/ekstrem), sehingga sistem otomatis memakai pendekatan lintang efektif ±48° sebagai fallback (lihat bagian "Kasus Khusus: Sholat di Wilayah Kutub" pada bagian edukasi).</li>
@@ -826,6 +956,22 @@ function generateSchedule(){
   `;
 
   document.getElementById('hasil').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ===================== EXPORT TO EXCEL ===================== */
+function exportToExcel(){
+  if(typeof XLSX === 'undefined'){
+    alert('Pustaka export Excel gagal dimuat. Pastikan koneksi internet aktif, lalu muat ulang halaman.');
+    return;
+  }
+  const table = document.getElementById('tabelHasil');
+  if(!document.getElementById('tbodyHasil').querySelector('td.daycell')){
+    alert('Buat jadwal terlebih dahulu sebelum melakukan export.');
+    return;
+  }
+  const wb = XLSX.utils.table_to_book(table, {sheet:'Jadwal Sholat'});
+  const fname = 'jadwal-sholat-' + new Date().toISOString().slice(0,10) + '.xlsx';
+  XLSX.writeFile(wb, fname);
 }
 
 setMode('masehi');
